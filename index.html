@@ -3,66 +3,73 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NFC Ödeme</title>
+<title>Yılmaz NFC</title>
 
 <style>
 body{
+margin:0;
 font-family:Arial,sans-serif;
-background:#f5f5f5;
+background:linear-gradient(135deg,#0d6efd,#5aa9ff);
 display:flex;
 justify-content:center;
 align-items:center;
 height:100vh;
-margin:0;
 }
 
 .card{
-background:white;
 width:90%;
-max-width:420px;
-padding:25px;
+max-width:400px;
+background:#fff;
 border-radius:20px;
-box-shadow:0 10px 25px rgba(0,0,0,.15);
+padding:25px;
 text-align:center;
+box-shadow:0 10px 25px rgba(0,0,0,.2);
 }
 
-img{
-width:90px;
-height:90px;
+.logo{
+width:80px;
+height:80px;
 border-radius:50%;
-margin-bottom:15px;
+background:#0d6efd;
+color:#fff;
+font-size:28px;
+font-weight:bold;
+display:flex;
+align-items:center;
+justify-content:center;
+margin:0 auto 20px;
 }
 
-h2{
-margin:5px 0;
-}
-
-p{
-color:#666;
-}
-
-.box{
-background:#f2f2f2;
+.info{
+background:#f2f6ff;
 padding:12px;
+margin:10px 0;
 border-radius:10px;
-margin-top:15px;
-word-break:break-all;
+font-weight:bold;
+word-break:break-word;
 }
 
-button{
+button,a{
+display:block;
 width:100%;
-padding:15px;
-margin-top:12px;
+padding:14px;
+margin-top:10px;
 border:none;
-border-radius:12px;
-background:#000;
-color:white;
-font-size:17px;
+border-radius:10px;
+font-size:16px;
+font-weight:bold;
 cursor:pointer;
+text-decoration:none;
 }
 
-button:hover{
-background:#333;
+.copy{
+background:#0d6efd;
+color:#fff;
+}
+
+.whatsapp{
+background:#25D366;
+color:#fff;
 }
 </style>
 </head>
@@ -71,55 +78,39 @@ background:#333;
 
 <div class="card">
 
-<img src="https://cdn-icons-png.flaticon.com/512/149/149071.png">
+<div class="logo">YN</div>
 
-<h2>İŞLETME ADI</h2>
+<h2>CAN TEKNOLOJİ</h2>
 
-<p>Hızlı NFC Ödeme</p>
-
-<div class="box" id="iban">
-TR00 0000 0000 0000 0000 0000 00
+<div class="info" id="iban">
+TR460001000638551218005004
 </div>
 
-<button onclick="copyIBAN()">
-IBAN'I KOPYALA
+<button class="copy" onclick="copyText('iban')">
+IBAN Kopyala
 </button>
 
-<div class="box" id="isim">
-Ad Soyad
+<div class="info" id="isim">
+Mahsum Yılmaz
 </div>
 
-<button onclick="copyName()">
-Ad Soyadı Kopyala
+<button class="copy" onclick="copyText('isim')">
+Ad Soyad Kopyala
 </button>
 
-<div class="box" id="aciklama">
-Sipariş Ödemesi
-</div>
-
-<button onclick="copyDesc()">
-Açıklamayı Kopyala
-</button>
+<a class="whatsapp"
+href="https://wa.me/905443410072">
+WhatsApp
+</a>
 
 </div>
 
 <script>
-
-function copyIBAN(){
-navigator.clipboard.writeText(document.getElementById("iban").innerText);
-alert("IBAN kopyalandı");
+function copyText(id){
+const text=document.getElementById(id).innerText;
+navigator.clipboard.writeText(text);
+alert("Kopyalandı");
 }
-
-function copyName(){
-navigator.clipboard.writeText(document.getElementById("isim").innerText);
-alert("Ad Soyad kopyalandı");
-}
-
-function copyDesc(){
-navigator.clipboard.writeText(document.getElementById("aciklama").innerText);
-alert("Açıklama kopyalandı");
-}
-
 </script>
 
 </body>
