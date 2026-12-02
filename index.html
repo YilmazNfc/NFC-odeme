@@ -55,19 +55,41 @@ color:#fff;
 }
 
 .whatsapp{
-    width:78%;
-    margin:0 auto;
+    width:82%;
+    margin:18px auto 0;
     display:flex;
     align-items:center;
-    justify-content:center;
-    gap:10px;
+    justify-content:space-between;
     background:linear-gradient(90deg,#00C853,#00E676);
     color:#fff;
     text-decoration:none;
-    padding:14px 20px;
-    border-radius:14px;
-    font-size:18px;
+    padding:12px 18px;
+    border-radius:16px;
+    font-size:17px;
     font-weight:bold;
+    box-shadow:0 8px 20px rgba(0,200,83,.35);
+    transition:.3s;
+}
+
+.whatsapp:hover{
+    transform:translateY(-2px);
+}
+
+.whatsapp img{
+    width:24px;
+    height:24px;
+}
+
+.whatsapp span:first-of-type{
+    flex:1;
+    margin-left:12px;
+    text-align:left;
+}
+
+.whatsapp span:last-child{
+    font-size:14px;
+    opacity:.9;
+}
 .nfc-text{
     margin:18px auto;
     width:78%;
@@ -112,11 +134,21 @@ Bu NFC karta sahip olmak için bize WhatsApp'tan ulaşabilirsiniz.
 </p>
 
 <a class="whatsapp" href="https://wa.me/905443410072">
-<img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" width="24" height="24">
-<span>WhatsApp</span>
-<span style="margin-left:auto;font-size:14px;">Yılmaz NFC</span>
+    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg">
+    <span>WhatsApp</span>
+    <span>Yılmaz NFC</span>
 </a>
+</div>
 
+<script>
+function copyText(id){
+    const text=document.getElementById(id).innerText;
+    navigator.clipboard.writeText(text);
+    alert("Kopyalandı");
+}
+</script>
+</body>
+</html>
 </div>
 
 <script>
